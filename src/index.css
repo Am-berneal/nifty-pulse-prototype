@@ -1,0 +1,508 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   Fonts are self-hosted (not loaded from Google Fonts): this sandbox's
+   network egress blocks fonts.googleapis.com (403), the same issue hit
+   while building the original HTML prototype. Woff2 files come from the
+   same npm packages used there (material-symbols, @fontsource/*).
+   ------------------------------------------------------------------- */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/inter-300.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/inter-500.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/inter-700.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: swap; src: url("/fonts/inter-800.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/pjs-500.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/pjs-600.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/pjs-700.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("/fonts/pjs-800.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/jbm-400.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/jbm-500.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/jbm-600.woff2") format("woff2"); }
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url("/fonts/material-symbols-outlined.woff2") format("woff2");
+}
+
+/* ---------------------------------------------------------------------
+   Design tokens, ported 1:1 from the static HTML prototype's
+   tailwind.config (dashboard.html) so the React app matches it exactly.
+   ------------------------------------------------------------------- */
+@theme {
+  --color-primary: #5ddba0;
+  --color-on-secondary-fixed: #001a43;
+  --color-secondary: #aec6ff;
+  --color-tertiary-fixed: #d4e4fa;
+  --color-secondary-fixed: #d8e2ff;
+  --color-on-background: #e2e2e8;
+  --color-inverse-surface: #e2e2e8;
+  --color-on-surface-variant: #d6c4b0;
+  --color-surface-bright: #472e59;
+  --color-on-tertiary-fixed-variant: #39485a;
+  --color-secondary-fixed-dim: #aec6ff;
+  --color-inverse-on-surface: #2f3035;
+  --color-on-primary-fixed: #002115;
+  --color-on-tertiary-fixed: #0d1c2d;
+  --color-primary-fixed-dim: #46cf96;
+  --color-surface: #1c0f27;
+  --color-surface-tint: #46cf96;
+  --color-inverse-primary: #0a7a52;
+  --color-tertiary-fixed-dim: #b9c8de;
+  --color-surface-container-low: #261633;
+  --color-on-secondary: #002e6b;
+  --color-tertiary: #becde4;
+  --color-on-error: #690005;
+  --color-background: #1c0f27;
+  --color-surface-dim: #1c0f27;
+  --color-on-secondary-fixed-variant: #004397;
+  --color-on-tertiary-container: #364557;
+  --color-surface-container-lowest: #160b21;
+  --color-surface-variant: #432a53;
+  --color-tertiary-container: #a3b2c7;
+  --color-outline-variant: #514536;
+  --color-primary-container: #2bb67f;
+  --color-primary-fixed: #b9f3d3;
+  --color-on-surface: #e2e2e8;
+  --color-surface-container: #2a1a38;
+  --color-outline: #9e8e7c;
+  --color-on-error-container: #ffdad6;
+  --color-on-primary: #00391f;
+  --color-on-primary-fixed-variant: #00512f;
+  --color-error-container: #93000a;
+  --color-on-primary-container: #0b4027;
+  --color-surface-container-highest: #432a53;
+  --color-secondary-container: #024ead;
+  --color-on-secondary-container: #aec6ff;
+  --color-surface-container-high: #362245;
+  --color-on-tertiary: #233143;
+  --color-error: #ffb4ab;
+
+  --radius: 0.625rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.375rem;
+  --radius-2xl: 1.75rem;
+  --radius-full: 9999px;
+
+  --spacing-gutter: 1rem;
+  --spacing-space-xl: 2rem;
+  --spacing-space-lg: 1.25rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-margin: 1rem;
+  --spacing-space-md: 0.75rem;
+  --spacing-gutter-desktop: 1.25rem;
+  --spacing-margin-desktop: 1.5rem;
+  --spacing-space-sm: 0.5rem;
+
+  --font-body-lg: "Inter", sans-serif;
+  --font-body-md: "Inter", sans-serif;
+  --font-headline-md: "Plus Jakarta Sans", sans-serif;
+  --font-label-numeric: "Inter", sans-serif;
+  --font-label-code: "Inter", sans-serif;
+  --font-headline-xl-mobile: "Plus Jakarta Sans", sans-serif;
+  --font-headline-xl: "Plus Jakarta Sans", sans-serif;
+  --font-headline-lg: "Plus Jakarta Sans", sans-serif;
+  --font-body-sm: "Inter", sans-serif;
+  --font-headline-sm: "Plus Jakarta Sans", sans-serif;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+  --text-headline-md: 18px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 600;
+  --text-label-numeric: 13px;
+  --text-label-numeric--line-height: 18px;
+  --text-label-numeric--letter-spacing: -0.01em;
+  --text-label-numeric--font-weight: 500;
+  --text-label-code: 11px;
+  --text-label-code--line-height: 14px;
+  --text-label-code--letter-spacing: 0.06em;
+  --text-label-code--font-weight: 600;
+  --text-headline-xl-mobile: 26px;
+  --text-headline-xl-mobile--line-height: 34px;
+  --text-headline-xl-mobile--letter-spacing: -0.01em;
+  --text-headline-xl-mobile--font-weight: 700;
+  --text-headline-xl: 36px;
+  --text-headline-xl--line-height: 44px;
+  --text-headline-xl--letter-spacing: -0.02em;
+  --text-headline-xl--font-weight: 700;
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-lg--font-weight: 600;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--font-weight: 400;
+  --text-headline-sm: 15px;
+  --text-headline-sm--line-height: 22px;
+  --text-headline-sm--letter-spacing: 0em;
+  --text-headline-sm--font-weight: 600;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  font-family: var(--font-body-md);
+  -webkit-font-smoothing: antialiased;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Card entrance + hover, ported from the HTML prototype */
+@keyframes npCardEnter {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.np-card-enter {
+  animation: npCardEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.np-hover-lift {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.np-hover-lift:hover {
+  transform: translateY(-2px);
+}
+.np-pressable:active {
+  transform: scale(0.97);
+}
+
+/* Toast, ported from the HTML prototype */
+@keyframes npToastIn {
+  0% { opacity: 0; transform: translate(-50%, 10px); }
+  100% { opacity: 1; transform: translate(-50%, 0); }
+}
+#npToast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 0);
+  z-index: 200;
+  background: var(--color-surface-container);
+  border: 1px solid var(--color-surface-container-high);
+  color: var(--color-on-surface);
+  padding: 10px 18px;
+  border-radius: 9999px;
+  font-family: var(--font-body-md);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: npToastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  pointer-events: none;
+}
+#npToast .material-symbols-outlined {
+  font-size: 16px;
+  color: var(--color-primary);
+}
+
+/* ---------------------------------------------------------------------
+   Dashboard motion design, ported from the HTML prototype's dashboard.html
+   <style> block: entrance animations for cards/sector tiles, the EKG
+   ticker-stream loop, the confidence-ring sweep, and per-sentiment hover
+   physics on the stock cards.
+   ------------------------------------------------------------------- */
+@keyframes ekgLoop {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes entranceFadeRise {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes sweepConfidence {
+  0% { stroke-dashoffset: 88; }
+  100% { stroke-dashoffset: var(--target-dashoffset); }
+}
+
+.animate-ekg {
+  display: flex;
+  width: 200%;
+  animation: ekgLoop 7s linear infinite;
+  will-change: transform;
+}
+.sector-tile-enter {
+  opacity: 0;
+  animation: entranceFadeRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+.stock-card-enter {
+  opacity: 0;
+  animation: entranceFadeRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+.confidence-ring-sweep {
+  stroke-dasharray: 88;
+  stroke-dashoffset: 88;
+  animation: sweepConfidence 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+  will-change: stroke-dashoffset;
+}
+
+.stock-interactive-card {
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.25, 1),
+    box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.25, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  will-change: transform, box-shadow;
+}
+.stock-interactive-card.bullish-hover:hover {
+  transform: translateY(-5px) scale(1.012);
+  box-shadow: 0 14px 32px -4px rgba(43, 182, 127, 0.22), 0 0 20px rgba(93, 219, 160, 0.14);
+}
+.stock-interactive-card.bearish-hover:hover {
+  transform: translateY(-5px) scale(1.012);
+  box-shadow: 0 14px 32px -4px rgba(2, 78, 173, 0.32), 0 0 20px rgba(174, 198, 255, 0.16);
+}
+.stock-interactive-card.neutral-hover:hover {
+  transform: translateY(-5px) scale(1.012);
+  box-shadow: 0 14px 32px -4px rgba(81, 69, 54, 0.4), 0 0 20px rgba(214, 196, 176, 0.1);
+}
+.stock-interactive-card:hover .sparkline-path {
+  stroke-width: 2.75px;
+  filter: drop-shadow(0 0 6px currentColor);
+  transition: all 0.25s ease;
+}
+.stock-interactive-card:hover .sparkline-pulse-dot {
+  transform: scale(1.4);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.search-bar-container {
+  transition:
+    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease;
+}
+.search-bar-container:focus-within {
+  width: 100% !important;
+  max-width: 44rem !important;
+  border-color: rgba(43, 182, 127, 0.85) !important;
+  box-shadow: 0 0 22px rgba(43, 182, 127, 0.38), inset 0 0 8px rgba(43, 182, 127, 0.08) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ekg,
+  .sector-tile-enter,
+  .stock-card-enter,
+  .confidence-ring-sweep,
+  .stock-interactive-card {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: var(--target-dashoffset) !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Sign-in page, ported from the HTML prototype's sign-in.html. This page
+   is a standalone auth shell (no sidebar/header chrome), so it brings
+   its own background/grid treatment and motion design.
+   ------------------------------------------------------------------- */
+.font-mono-code { font-family: "JetBrains Mono", monospace; }
+
+.cyber-grid {
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+.bg-mesh-radial {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(43, 182, 127, 0.14) 0%, rgba(43, 182, 127, 0.03) 35%, transparent 62%),
+    radial-gradient(circle at 50% 100%, rgba(91, 141, 239, 0.14) 0%, transparent 55%);
+}
+
+@keyframes cardEntrance {
+  0% { opacity: 0; transform: translateY(18px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.card-entrance { animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes breathGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(93, 219, 160, 0), 0 10px 40px -8px rgba(0, 0, 0, 0.6); }
+  50% { box-shadow: 0 0 32px 2px rgba(93, 219, 160, 0.18), 0 10px 40px -8px rgba(0, 0, 0, 0.6); }
+}
+.signin-btn { animation: breathGlow 3.2s ease-in-out infinite; }
+.signin-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.signin-btn:active { transform: scale(0.97); }
+
+.field-input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.field-input:focus-within {
+  border-color: rgba(93, 219, 160, 0.55);
+  box-shadow: 0 0 0 3px rgba(93, 219, 160, 0.12);
+  background-color: #20122e;
+}
+
+@keyframes driftChart {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.drift-chart { animation: driftChart 36s linear infinite; width: 200%; }
+
+@keyframes pulseDotAnim {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot-sm { animation: pulseDotAnim 2s ease-in-out infinite; }
+
+.rounded-card { border-radius: 1.25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-entrance, .signin-btn, .drift-chart, .pulse-dot-sm {
+    animation: none !important;
+  }
+}
+
+/* Risk Disclosures mandatory-warning pulse, ported from risk-disclosures.html */
+@keyframes npWarnPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 180, 171, 0); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 180, 171, 0.06); }
+}
+.np-warning-pulse {
+  animation: npWarnPulse 2.8s ease-in-out infinite, npCardEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---------------------------------------------------------------------
+   Watchlist motion design, ported from the HTML prototype's
+   watchlist.html <style> block.
+   ------------------------------------------------------------------- */
+@keyframes breathingGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(93, 219, 160, 0.28), 0 0 20px rgba(93, 219, 160, 0.12); }
+  50% { box-shadow: 0 0 22px rgba(93, 219, 160, 0.55), 0 0 35px rgba(93, 219, 160, 0.25); }
+}
+.animate-breathing-glow {
+  animation: breathingGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes timelinePacketTravel {
+  0% { top: -15%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 105%; opacity: 0; }
+}
+.timeline-shimmer-packet {
+  position: absolute;
+  left: -2px;
+  width: 6px;
+  height: 90px;
+  background: linear-gradient(180deg, rgba(93, 219, 160, 0) 0%, rgba(93, 219, 160, 0.95) 50%, rgba(174, 198, 255, 0.9) 75%, rgba(174, 198, 255, 0) 100%);
+  filter: blur(1.5px) drop-shadow(0 0 6px rgba(93, 219, 160, 0.8));
+  border-radius: 9999px;
+  animation: timelinePacketTravel 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes popSettle {
+  0% { opacity: 0; transform: scale(0.92) translateY(-6px); }
+  60% { opacity: 1; transform: scale(1.02) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop-settle {
+  animation: popSettle 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes alertTriggerPulse {
+  0% { box-shadow: 0 0 0 0 rgba(93, 219, 160, 0.7); transform: translateX(0); }
+  15% { transform: translateX(-2.5px); }
+  30% { transform: translateX(2.5px); }
+  45% { box-shadow: 0 0 25px 3px rgba(93, 219, 160, 0.45); transform: translateX(-1px); }
+  60% { transform: translateX(1px); }
+  100% { box-shadow: 0 0 16px 1px rgba(93, 219, 160, 0.25); transform: translateX(0); }
+}
+.live-triggered-pulse {
+  animation: alertTriggerPulse 1.4s ease-out;
+  border-color: rgba(93, 219, 160, 0.5) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-breathing-glow,
+  .timeline-shimmer-packet,
+  .animate-pop-settle,
+  .live-triggered-pulse {
+    animation: none !important;
+  }
+}
+
+/* Toggle switch + accordion + tab-button micro-interactions, ported from
+   settings.html / profile.html / subscription.html / help-support.html */
+.np-switch { position: relative; display: inline-flex; width: 40px; height: 22px; flex-shrink: 0; cursor: pointer; }
+.np-switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 2; }
+.np-switch .np-switch-track { position: absolute; inset: 0; background: #432a53; border-radius: 9999px; transition: background-color 0.25s ease; }
+.np-switch .np-switch-thumb { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 9999px; background: #9e8e7c; transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease; }
+.np-switch input:checked ~ .np-switch-track { background: #0b4027; }
+.np-switch input:checked ~ .np-switch-thumb { transform: translateX(18px); background: #5ddba0; }
+.np-accordion-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease; opacity: 0; }
+.np-accordion-panel.open { opacity: 1; }
+.np-accordion-chevron { transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+.np-accordion-chevron.open { transform: rotate(180deg); }
+.np-tab-btn { transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
+
+/* ---------------------------------------------------------------------
+   Stock Detail motion design, ported from the HTML prototype's
+   stock-detail.html <style> block.
+   ------------------------------------------------------------------- */
+@keyframes wipeInChart {
+  0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); opacity: 0.2; }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+@keyframes floatGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(93, 219, 160, 0.25); }
+  50% { box-shadow: 0 0 28px rgba(93, 219, 160, 0.5); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.chart-progressive-draw {
+  animation: wipeInChart 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.glow-active-pulse {
+  animation: floatGlow 2.5s infinite ease-in-out;
+}
+.fade-in-up-stagger {
+  opacity: 0;
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hover-lift-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.hover-lift-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 0 12px rgba(93, 219, 160, 0.15);
+}
