@@ -269,7 +269,24 @@ export default function ExecutionRoadmap() {
               </tr>
               <tr className="border-b border-surface-container-high/60">
                 <td className="py-2 pr-3 text-on-surface font-medium">
-                  Dashboard, Watchlist, Stock Detail, Settings, Profile, etc.
+                  Dashboard &amp; Watchlist prices / day-change %
+                </td>
+                <td className="py-2 pr-3">
+                  <span className="px-1.5 py-0.5 rounded-full bg-primary/15 text-primary font-label-code text-[9px] uppercase">
+                    Real, Dated Snapshot
+                  </span>
+                </td>
+                <td className="py-2 text-on-surface-variant">
+                  Real NSE last-traded prices and change%, captured live via Google Finance on 3 Dec 2026,
+                  ~3:30 PM IST. A snapshot, not a live feed — it won't move after that timestamp. Confidence
+                  score, RSI, VWAP, pivots, delivery%, and PCR on those same cards are still simulated (next
+                  row) — this prototype has no tick/order-book feed to compute those for real.
+                </td>
+              </tr>
+              <tr className="border-b border-surface-container-high/60">
+                <td className="py-2 pr-3 text-on-surface font-medium">
+                  Stock Detail, Settings, Profile, Subscription, etc. — and the signal-engine fields
+                  (confidence, RSI, VWAP, pivots, delivery%, PCR) on the Dashboard/Watchlist cards above
                 </td>
                 <td className="py-2 pr-3">
                   <span className="px-1.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-code text-[9px] uppercase">
@@ -278,8 +295,8 @@ export default function ExecutionRoadmap() {
                 </td>
                 <td className="py-2 text-on-surface-variant">
                   Real interactive React (toggles, forms, tabs, accordions all have working state) over
-                  fabricated prices, confidence scores, and incident history. No backend, no real NSE
-                  feed, no auth, nothing persisted.
+                  fabricated confidence scores and incident history. No backend, no auth, nothing
+                  persisted.
                 </td>
               </tr>
               <tr>

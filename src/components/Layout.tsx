@@ -81,10 +81,11 @@ function PrototypeHonestyBanner() {
     <div className="w-full mb-space-md rounded-lg border border-outline-variant/60 bg-surface-container-low px-space-md py-2 flex items-center gap-space-sm flex-wrap">
       <span className="material-symbols-outlined text-on-surface-variant text-base shrink-0">info</span>
       <p className="font-body-sm text-[11px] text-on-surface-variant leading-snug">
-        <strong className="text-on-surface font-semibold">This is a UI prototype</strong> — prices,
-        confidence scores, alerts and the live ticker are fabricated sample data, not a real feed.
-        The one verified, real-world piece is a small patch adding a query-box filter to the NSE
-        screener in{" "}
+        <strong className="text-on-surface font-semibold">This is a UI prototype.</strong> Dashboard
+        and Watchlist prices / day-change % are real NSE figures (snapshot captured 3 Dec 2026,
+        ~3:30 PM IST) — but confidence scores, RSI/pivot-style signals, alerts and the live ticker are
+        still simulated, not a live feed. The one verified, real-world <em>code</em> piece is a small
+        patch adding a query-box filter to the NSE screener in{" "}
         <a
           href="https://github.com/penzulo/vriddhi"
           target="_blank"

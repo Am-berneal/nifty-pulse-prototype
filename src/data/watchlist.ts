@@ -1,4 +1,12 @@
-// Ported from the static HTML prototype's watchlist.html. Sample data only.
+// Ported from the static HTML prototype's watchlist.html.
+//
+// `price` and `change` for every row are REAL NSE figures, captured live
+// via Google Finance (NSE) on 3 Dec 2026, ~3:30 PM IST — same session as
+// src/data/dashboard.ts. `changeColor` is derived mechanically from the
+// real change%'s sign. Everything else below (sparkPath, signalLabel,
+// confidence rings, dots, bell state, and the alert timeline further down
+// this file) remains SIMULATED model output — see dashboard.ts's header
+// comment for why.
 
 export type WatchlistRow = {
   ticker: string;
@@ -22,9 +30,9 @@ export type WatchlistRow = {
 export const WATCHLIST: WatchlistRow[] = [
   {
     ticker: "RELIANCE",
-    price: "₹2,948.50",
-    change: "+1.92%",
-    changeColor: "text-primary",
+    price: "₹1,335.70",
+    change: "-0.99%",
+    changeColor: "text-secondary",
     sparkPath: "M 0 22 Q 15 20, 25 14 T 45 15 T 60 7 L 80 4",
     sparkColor: "#5ddba0",
     signalBg: "bg-primary/10",
@@ -40,9 +48,9 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "TATAMOTORS",
-    price: "₹988.40",
-    change: "+2.45%",
-    changeColor: "text-primary",
+    price: "₹413.00",
+    change: "-1.73%",
+    changeColor: "text-secondary",
     sparkPath: "M 0 24 Q 20 22, 35 12 T 55 14 T 75 5 L 80 4",
     sparkColor: "#5ddba0",
     signalBg: "bg-primary/10",
@@ -58,8 +66,8 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "HDFCBANK",
-    price: "₹1,532.10",
-    change: "+0.88%",
+    price: "₹862.00",
+    change: "+0.45%",
     changeColor: "text-primary",
     sparkPath: "M 0 18 Q 20 19, 35 15 T 55 12 T 75 8 L 80 7",
     sparkColor: "#5ddba0",
@@ -76,8 +84,8 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "INFY",
-    price: "₹1,512.20",
-    change: "-1.35%",
+    price: "₹1,151.80",
+    change: "-0.36%",
     changeColor: "text-secondary",
     sparkPath: "M 0 6 Q 20 8, 35 15 T 55 14 T 70 22 L 80 25",
     sparkColor: "#aec6ff",
@@ -94,9 +102,9 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "BAJFINANCE",
-    price: "₹6,840.00",
-    change: "+0.12%",
-    changeColor: "text-on-surface-variant",
+    price: "₹1,091.10",
+    change: "+0.58%",
+    changeColor: "text-primary",
     sparkPath: "M 0 14 Q 20 11, 40 15 T 60 13 L 80 14",
     sparkColor: "#becde4",
     signalBg: "bg-surface-container-highest",
@@ -112,8 +120,8 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "LT",
-    price: "₹3,612.00",
-    change: "+1.65%",
+    price: "₹4,130.00",
+    change: "+0.49%",
     changeColor: "text-primary",
     sparkPath: "M 0 20 Q 25 18, 45 10 T 70 7 L 80 5",
     sparkColor: "#5ddba0",
@@ -130,9 +138,9 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "ICICIBANK",
-    price: "₹1,118.75",
-    change: "+1.04%",
-    changeColor: "text-primary",
+    price: "₹1,643.00",
+    change: "-0.42%",
+    changeColor: "text-secondary",
     sparkPath: "M 0 21 Q 25 19, 45 13 T 70 8 L 80 6",
     sparkColor: "#5ddba0",
     signalBg: "bg-primary/10",
@@ -148,8 +156,8 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "TCS",
-    price: "₹3,920.00",
-    change: "-0.72%",
+    price: "₹2,500.00",
+    change: "-0.88%",
     changeColor: "text-secondary",
     sparkPath: "M 0 10 Q 20 9, 35 15 T 60 17 L 80 20",
     sparkColor: "#aec6ff",
@@ -166,8 +174,8 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "SUNPHARMA",
-    price: "₹1,610.30",
-    change: "+1.15%",
+    price: "₹1,900.50",
+    change: "+0.26%",
     changeColor: "text-primary",
     sparkPath: "M 0 19 Q 20 18, 40 12 T 65 9 L 80 7",
     sparkColor: "#5ddba0",
@@ -184,9 +192,9 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "AXISBANK",
-    price: "₹1,142.30",
-    change: "+0.95%",
-    changeColor: "text-primary",
+    price: "₹1,407.50",
+    change: "-0.09%",
+    changeColor: "text-secondary",
     sparkPath: "M 0 20 Q 25 18, 45 10 T 70 7 L 80 5",
     sparkColor: "#5ddba0",
     signalBg: "bg-primary/10",
@@ -202,8 +210,8 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "BHARTIARTL",
-    price: "₹1,685.40",
-    change: "+1.58%",
+    price: "₹2,053.90",
+    change: "+0.19%",
     changeColor: "text-primary",
     sparkPath: "M 0 21 Q 25 19, 45 13 T 70 8 L 80 6",
     sparkColor: "#5ddba0",
@@ -220,8 +228,8 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "HCLTECH",
-    price: "₹1,825.60",
-    change: "-0.45%",
+    price: "₹1,378.50",
+    change: "-1.18%",
     changeColor: "text-secondary",
     sparkPath: "M 0 6 Q 20 8, 35 15 T 55 14 T 70 22 L 80 25",
     sparkColor: "#aec6ff",
@@ -238,9 +246,9 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "KOTAKBANK",
-    price: "₹1,792.80",
-    change: "+0.33%",
-    changeColor: "text-on-surface-variant",
+    price: "₹517.35",
+    change: "-0.39%",
+    changeColor: "text-secondary",
     sparkPath: "M 0 14 Q 20 11, 40 15 T 60 13 L 80 14",
     sparkColor: "#becde4",
     signalBg: "bg-surface-container-highest",
@@ -256,9 +264,9 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "HINDUNILVR",
-    price: "₹2,415.20",
-    change: "-0.68%",
-    changeColor: "text-secondary",
+    price: "₹2,167.40",
+    change: "+0.80%",
+    changeColor: "text-primary",
     sparkPath: "M 0 6 Q 20 8, 35 15 T 55 14 T 70 22 L 80 25",
     sparkColor: "#aec6ff",
     signalBg: "bg-secondary-container/20",
@@ -274,9 +282,9 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "ITC",
-    price: "₹468.90",
-    change: "+0.52%",
-    changeColor: "text-primary",
+    price: "₹299.00",
+    change: "-1.48%",
+    changeColor: "text-secondary",
     sparkPath: "M 0 22 Q 15 20, 25 14 T 45 15 T 60 7 L 80 4",
     sparkColor: "#5ddba0",
     signalBg: "bg-primary/10",
@@ -292,9 +300,9 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "MARUTI",
-    price: "₹12,480.00",
-    change: "+2.10%",
-    changeColor: "text-primary",
+    price: "₹13,590.00",
+    change: "-0.37%",
+    changeColor: "text-secondary",
     sparkPath: "M 0 20 Q 25 18, 45 10 T 70 7 L 80 5",
     sparkColor: "#5ddba0",
     signalBg: "bg-primary/10",
@@ -310,9 +318,9 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "ASIANPAINT",
-    price: "₹2,340.50",
-    change: "-1.22%",
-    changeColor: "text-secondary",
+    price: "₹2,586.80",
+    change: "+0.51%",
+    changeColor: "text-primary",
     sparkPath: "M 0 10 Q 20 9, 35 15 T 60 17 L 80 20",
     sparkColor: "#aec6ff",
     signalBg: "bg-secondary-container/20",
@@ -328,8 +336,8 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "TITAN",
-    price: "₹3,512.70",
-    change: "+1.05%",
+    price: "₹4,612.40",
+    change: "+0.25%",
     changeColor: "text-primary",
     sparkPath: "M 0 22 Q 15 20, 25 14 T 45 15 T 60 7 L 80 4",
     sparkColor: "#5ddba0",
@@ -346,9 +354,9 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "WIPRO",
-    price: "₹312.40",
-    change: "+0.18%",
-    changeColor: "text-on-surface-variant",
+    price: "₹190.55",
+    change: "-1.28%",
+    changeColor: "text-secondary",
     sparkPath: "M 0 14 Q 20 11, 40 15 T 60 13 L 80 14",
     sparkColor: "#becde4",
     signalBg: "bg-surface-container-highest",
@@ -364,8 +372,8 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "NTPC",
-    price: "₹412.60",
-    change: "+0.75%",
+    price: "₹326.30",
+    change: "+0.40%",
     changeColor: "text-primary",
     sparkPath: "M 0 21 Q 25 19, 45 13 T 70 8 L 80 6",
     sparkColor: "#5ddba0",
@@ -382,8 +390,8 @@ export const WATCHLIST: WatchlistRow[] = [
   },
   {
     ticker: "TATASTEEL",
-    price: "₹168.90",
-    change: "-0.95%",
+    price: "₹161.00",
+    change: "-0.25%",
     changeColor: "text-secondary",
     sparkPath: "M 0 10 Q 20 9, 35 15 T 60 17 L 80 20",
     sparkColor: "#aec6ff",

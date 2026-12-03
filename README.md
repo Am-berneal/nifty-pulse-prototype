@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/assets/logo-wordmark.png" alt="Nifty Pulse" width="360" />
+</p>
+
 # 📈 Nifty Pulse
 
 **A confidence-scored NSE signal terminal, built to test one idea end-to-end: that screeners fail traders not on data, but on expressiveness — and to prove the fix against a real codebase, not just a mockup.**
@@ -38,7 +42,9 @@ Stated here, not left for a reviewer to find — and shown on every page of the 
 |---|---|---|
 | Query-box filter patch on [`penzulo/vriddhi`](https://github.com/penzulo/vriddhi) | ✅ **Real & verified** | Built against the real `CmEodRow` types in a real FastAPI + TanStack Router/Query codebase. `tsc --noEmit` and `vite build` both clean against it. Filters only the already-fetched page of rows, not the full server-side history — that scope cut is stated, not hidden. |
 | Screener query parser (this app) | ✅ **Real code, sample data** | The parser, condition evaluator, and audit trail are genuinely functional — run any query and it really evaluates it against real logic. It's evaluating 15 fabricated rows, not a live NSE feed. |
-| Dashboard, Watchlist, Stock Detail, Settings, Profile, Subscription, etc. | 🎨 **UI prototype** | Real interactive React — toggles, forms, tabs, accordions all carry working `useState`, nothing is a dead button — over fabricated prices, confidence scores, and incident history. No backend, no auth, nothing persisted server-side. |
+| Dashboard & Watchlist prices / day-change % | ✅ **Real, dated snapshot** | `price` and `change` for every stock card and watchlist row are real NSE last-traded figures, captured live on **3 Dec 2026, ~3:30 PM IST** via Google Finance. A snapshot, not a live feed — it won't move after that timestamp. See the data-provenance comments at the top of `src/data/dashboard.ts` and `src/data/watchlist.ts`. |
+| Signal-engine fields on those same cards (confidence score, RSI, VWAP, pivots, delivery%, PCR, order-book bias) | 🎨 **Simulated** | Computing these for real needs tick-level and order-book data this prototype doesn't ingest. Kept clearly separate from the real price/change fields above rather than blended in. |
+| Stock Detail, Settings, Profile, Subscription, etc. | 🎨 **UI prototype** | Real interactive React — toggles, forms, tabs, accordions all carry working `useState`, nothing is a dead button — over fabricated prices, confidence scores, and incident history. No backend, no auth, nothing persisted server-side. |
 | Live ticker / "Updated Ns ago" | 🎨 **Simulated** | A `setInterval` resetting a counter. There is no data feed underneath it. |
 
 ---
